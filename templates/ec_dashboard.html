@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+
+{% block title %}EC Dashboard - MSLR{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">
+                    <i class="fas fa-shield-alt"></i> Election Commission Dashboard
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Welcome, Election Commission</h5>
+                        <p class="text-muted mb-0">{{ ec.user.email }}</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <a href="{% url 'ec_create_referendum' %}" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Create New Referendum
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3 class="text-primary">{{ referendum_data|length }}</h3>
+                        <p class="text-muted mb-0">Total Referendums</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3 class="text-success">{{ total_registered_voters }}</h3>
+                        <p class="text-muted mb-0">Registered Voters</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3 class="text-info">
+                            {% widthratio total_registered_voters 2 1 %}
+                        </h3>
+                        <p class="text-muted mb-0">Auto-close Threshold (50%)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Referendums List -->
+        <h3 class="mb-3"><i class="fas fa-list"></i> All Referendums</h3>
+        
+        {% if referendum_data %}
+            {% for item in referendum_data %}
+            <div class="card referendum-card mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">{{ item.referendum.title }}</h5>
+                        <div>
+                            {% if item.referendum.status == 'draft' %}
+                            <span class="badge bg-secondary badge-status">Draft</span>
+                            {% elif item.referendum.status == 'open' %}
+                            <span class="badge bg-success badge-status">Open</span>
+                            {% else %}
+                            <span class="badge bg-danger badge-status">Closed</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Description:</strong> {{ item.referendum.description }}</p>
+                    
+                    <div class="mb-3">
+                        <h6><strong>Options and Votes:</strong></h6>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Option</th>
+                                        <th>Votes</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for option in item.options %}
+                                    <tr>
+                                        <td>{{ option.text }}</td>
+                                        <td>{{ option.votes }}</td>
+                                        <td>
+                                            {% if item.total_votes > 0 %}
+                                                {% widthratio option.votes item.total_votes 100 %}%
+                                            {% else %}
+                                                0%
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                    <tr class="table-info">
+                                        <td><strong>Total Votes:</strong></td>
+                                        <td colspan="2"><strong>{{ item.total_votes }}</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart Visualization -->
+                    <div class="mb-3">
+                        <canvas id="chart_{{ item.referendum.id }}" width="400" height="150"></canvas>
+                    </div>
+                    
+                    <div class="btn-group" role="group">
+                        {% if item.can_edit %}
+                        <a href="{% url 'ec_edit_referendum' item.referendum.id %}" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        {% else %}
+                        <button class="btn btn-secondary" disabled>
+                            <i class="fas fa-lock"></i> Locked (Already Opened)
+                        </button>
+                        {% endif %}
+                        
+                        {% if item.referendum.status == 'draft' or item.referendum.status == 'closed' %}
+                        <button class="btn btn-success toggle-referendum" data-id="{{ item.referendum.id }}">
+                            <i class="fas fa-play"></i> Open
+                        </button>
+                        {% elif item.referendum.status == 'open' %}
+                        <button class="btn btn-danger toggle-referendum" data-id="{{ item.referendum.id }}">
+                            <i class="fas fa-stop"></i> Close
+                        </button>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            Created: {{ item.referendum.created_at|date:"Y-m-d H:i" }}
+                            {% if item.referendum.opened_at %}
+                            | Opened: {{ item.referendum.opened_at|date:"Y-m-d H:i" }}
+                            {% endif %}
+                            {% if item.referendum.closed_at %}
+                            | Closed: {{ item.referendum.closed_at|date:"Y-m-d H:i" }}
+                            {% endif %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No referendums created yet. <a href="{% url 'ec_create_referendum' %}">Create one now</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Render charts for all referendums
+    {% for item in referendum_data %}
+    {
+        const labels = [
+            {% for option in item.options %}
+            "{{ option.text|escapejs }}"{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ];
+        const data = [
+            {% for option in item.options %}
+            {{ option.votes }}{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ];
+        
+        const ctx = document.getElementById('chart_{{ item.referendum.id }}').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Number of Votes',
+                    data: data,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    }
+    {% endfor %}
+    
+    // Handle toggle referendum status
+    document.querySelectorAll('.toggle-referendum').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const referendumId = this.dataset.id;
+            
+            if (confirm('Are you sure you want to change the status of this referendum?')) {
+                fetch('/ec/referendum/' + referendumId + '/toggle/', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message);
+                        location.reload();
+                    } else {
+                        alert('Error: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    alert('An error occurred. Please try again.');
+                    console.error('Error:', error);
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block title %}Voter Registration - MSLR{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card" style="animation: fadeInUp 0.6s ease;">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-plus"></i> Voter Registration
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4" style="background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%); border: none; color: #1e40af;">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Join the Democratic Process:</strong> Register to participate in Shangri-La referendums. All fields are required.
+                </div>
+                
+                <form method="post" id="registration-form">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                <i class="fas fa-envelope text-primary"></i> Email Address (Login ID)
+                            </label>
+                            {{ form.email }}
+                            <small class="form-text text-muted">
+                                <i class="fas fa-key"></i> This will be your login username
+                            </small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.full_name.id_for_label }}" class="form-label">
+                                <i class="fas fa-user text-success"></i> Full Name
+                            </label>
+                            {{ form.full_name }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.date_of_birth.id_for_label }}" class="form-label">
+                                <i class="fas fa-calendar text-info"></i> Date of Birth
+                            </label>
+                            {{ form.date_of_birth }}
+                            <small class="form-text text-muted">
+                                <i class="fas fa-exclamation-circle"></i> You must be 18 years or older
+                            </small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.scc.id_for_label }}" class="form-label">
+                                <i class="fas fa-id-card text-warning"></i> Shangri-La Citizen Code (SCC)
+                            </label>
+                            <div class="input-group">
+                                {{ form.scc }}
+                                <button class="btn btn-outline-secondary" type="button" id="scan-qr-btn" data-bs-toggle="modal" data-bs-target="#qrScanModal" style="border-radius: 0 12px 12px 0;">
+                                    <i class="fas fa-qrcode"></i> Scan
+                                </button>
+                            </div>
+                            <small class="form-text text-muted">
+                                <i class="fas fa-fingerprint"></i> Enter your 10-digit SCC or scan QR code
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.password.id_for_label }}" class="form-label">
+                                <i class="fas fa-lock text-danger"></i> Password
+                            </label>
+                            {{ form.password }}
+                            <small class="form-text text-muted">
+                                <i class="fas fa-shield-alt"></i> Create a strong password
+                            </small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.confirm_password.id_for_label }}" class="form-label">
+                                <i class="fas fa-lock text-danger"></i> Confirm Password
+                            </label>
+                            {{ form.confirm_password }}
+                            <small class="form-text text-muted">
+                                <i class="fas fa-check-double"></i> Re-enter your password
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg" style="padding: 1rem; font-size: 1.1rem;">
+                            <i class="fas fa-check-circle"></i> Complete Registration
+                        </button>
+                    </div>
+                </form>
+                
+                <hr class="my-4">
+                <p class="text-center mb-0" style="font-size: 1.05rem;">
+                    <i class="fas fa-user-check"></i> Already registered? 
+                    <a href="{% url 'login' %}" style="font-weight: 600; color: #6366f1; text-decoration: none;">
+                        Login here <i class="fas fa-arrow-right"></i>
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QR Code Scanner Modal -->
+<div class="modal fade" id="qrScanModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 20px; overflow: hidden;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border: none;">
+                <h5 class="modal-title" style="font-weight: 600;">
+                    <i class="fas fa-qrcode"></i> Scan QR Code
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="padding: 2rem;">
+                <div id="qr-reader" style="width: 100%; border-radius: 15px; overflow: hidden;"></div>
+                <p class="text-center mt-4 mb-0" style="color: #64748b;">
+                    <i class="fas fa-camera"></i> Position the QR code within the frame
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- HTML5 QR Code Scanner -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+    let html5QrcodeScanner = null;
+    
+    document.getElementById('scan-qr-btn').addEventListener('click', function() {
+        // Initialize scanner when modal opens
+        setTimeout(function() {
+            if (html5QrcodeScanner === null) {
+                html5QrcodeScanner = new Html5QrcodeScanner(
+                    "qr-reader",
+                    { fps: 10, qrbox: 250 }
+                );
+                
+                html5QrcodeScanner.render(onScanSuccess, onScanError);
+            }
+        }, 500);
+    });
+    
+    function onScanSuccess(decodedText, decodedResult) {
+        // Fill in the SCC field
+        document.getElementById('scc-input').value = decodedText;
+        
+        // Close the modal
+        var modal = bootstrap.Modal.getInstance(document.getElementById('qrScanModal'));
+        modal.hide();
+        
+        // Stop scanning
+        if (html5QrcodeScanner) {
+            html5QrcodeScanner.clear();
+            html5QrcodeScanner = null;
+        }
+        
+        // Show success message
+        alert('QR Code scanned successfully: ' + decodedText);
+    }
+    
+    function onScanError(errorMessage) {
+        // Handle scan error silently
+    }
+    
+    // Clean up when modal is closed
+    document.getElementById('qrScanModal').addEventListener('hidden.bs.modal', function() {
+        if (html5QrcodeScanner) {
+            html5QrcodeScanner.clear();
+            html5QrcodeScanner = null;
+        }
+    });
+</script>
+{% endblock %}
