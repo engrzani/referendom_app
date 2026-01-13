@@ -1,5 +1,9 @@
 # My Shangri-La Referendum (MSLR) - Online Voting System
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/engrzani/referendom_app)
+
+🔗 **GitHub Repository:** [https://github.com/engrzani/referendom_app](https://github.com/engrzani/referendom_app)
+
 ## Project Overview
 The **My Shangri-La Referendum (MSLR)** is a secure, web-based referendum platform built using Django. It enables Shangri-La residents aged 18 and above to participate in referendums on proposed administrative boundary expansions. The system provides secure voter registration with SCC (Shangri-La Citizen Code) validation, anonymous voting, and comprehensive election management capabilities for the Election Commission.
 
