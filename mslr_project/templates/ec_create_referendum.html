@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Referendum - MSLR{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-plus"></i> Create New Referendum
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post" id="referendum-form">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.title.id_for_label }}" class="form-label">
+                            <i class="fas fa-heading"></i> Referendum Title
+                        </label>
+                        {{ form.title }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.description.id_for_label }}" class="form-label">
+                            <i class="fas fa-align-left"></i> Description
+                        </label>
+                        {{ form.description }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-list"></i> Options
+                        </label>
+                        <div id="options-container">
+                            <div class="input-group mb-2">
+                                <input type="text" class="form-control" name="options[]" placeholder="Option 1" required>
+                                <button class="btn btn-danger remove-option" type="button" style="display:none;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="input-group mb-2">
+                                <input type="text" class="form-control" name="options[]" placeholder="Option 2" required>
+                                <button class="btn btn-danger remove-option" type="button" style="display:none;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="add-option">
+                            <i class="fas fa-plus"></i> Add Option
+                        </button>
+                        <small class="form-text text-muted d-block mt-2">Add at least 2 options</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-check"></i> Create Referendum
+                        </button>
+                        <a href="{% url 'ec_dashboard' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let optionCount = 2;
+    
+    document.getElementById('add-option').addEventListener('click', function() {
+        optionCount++;
+        const container = document.getElementById('options-container');
+        const newOption = document.createElement('div');
+        newOption.className = 'input-group mb-2';
+        newOption.innerHTML = `
+            <input type="text" class="form-control" name="options[]" placeholder="Option ${optionCount}">
+            <button class="btn btn-danger remove-option" type="button">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        container.appendChild(newOption);
+        
+        // Show remove buttons if more than 2 options
+        updateRemoveButtons();
+    });
+    
+    document.getElementById('options-container').addEventListener('click', function(e) {
+        if (e.target.closest('.remove-option')) {
+            e.target.closest('.input-group').remove();
+            updateRemoveButtons();
+        }
+    });
+    
+    function updateRemoveButtons() {
+        const options = document.querySelectorAll('#options-container .input-group');
+        const removeButtons = document.querySelectorAll('.remove-option');
+        
+        removeButtons.forEach(btn => {
+            if (options.length > 2) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

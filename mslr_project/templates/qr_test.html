@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}QR Code Testing - MSLR{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card" style="animation: fadeInUp 0.6s ease;">
+                <div class="card-header" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white;">
+                    <h3 class="mb-0">
+                        <i class="fas fa-qrcode"></i> QR Code Testing Center
+                    </h3>
+                    <p class="mb-0 mt-2 small">Use these QR codes to test the registration system</p>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>How to Test:</strong> 
+                        <ol class="mb-0 mt-2">
+                            <li>Open the <a href="{% url 'register' %}" target="_blank">Registration Page</a> in another tab/window</li>
+                            <li>Click "Scan QR Code" button</li>
+                            <li>Allow camera access</li>
+                            <li>Point your camera at any QR code below</li>
+                            <li>The SCC field will auto-fill with the scanned code</li>
+                        </ol>
+                    </div>
+
+                    <div class="row">
+                        <!-- QR Code 0 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_0.png' %}" class="img-fluid mb-2" alt="QR: 1AZN0FXJVM" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">1AZN0FXJVM</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 1 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_1.png' %}" class="img-fluid mb-2" alt="QR: JOV50TOSYR" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">JOV50TOSYR</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 2 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_2.png' %}" class="img-fluid mb-2" alt="QR: SDUBJ5IOYB" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">SDUBJ5IOYB</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 3 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_3.png' %}" class="img-fluid mb-2" alt="QR: YFUVLYBQZR" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">YFUVLYBQZR</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 4 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_4.png' %}" class="img-fluid mb-2" alt="QR: IGBQET8OOY" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">IGBQET8OOY</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 5 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_5.png' %}" class="img-fluid mb-2" alt="QR: R2ZHBUYO2V" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">R2ZHBUYO2V</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 6 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_6.png' %}" class="img-fluid mb-2" alt="QR: Z9HOC1LF4X" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">Z9HOC1LF4X</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 7 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_7.png' %}" class="img-fluid mb-2" alt="QR: 9IJKHGHJK4" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">9IJKHGHJK4</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 8 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_8.png' %}" class="img-fluid mb-2" alt="QR: N5J53QK9FO" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">N5J53QK9FO</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 9 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_9.png' %}" class="img-fluid mb-2" alt="QR: ZDN06T01V9" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">ZDN06T01V9</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 10 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_10.png' %}" class="img-fluid mb-2" alt="QR: 4XRDN9O4AW" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">4XRDN9O4AW</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 11 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_11.png' %}" class="img-fluid mb-2" alt="QR: 921664ML8D" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">921664ML8D</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 12 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_12.png' %}" class="img-fluid mb-2" alt="QR: A546AKU16A" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">A546AKU16A</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 13 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_13.png' %}" class="img-fluid mb-2" alt="QR: V0GB2G690L" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">V0GB2G690L</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 14 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_14.png' %}" class="img-fluid mb-2" alt="QR: 12EOU5RGVX" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">12EOU5RGVX</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 15 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_15.png' %}" class="img-fluid mb-2" alt="QR: 0IXYCAH8UW" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">0IXYCAH8UW</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 16 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_16.png' %}" class="img-fluid mb-2" alt="QR: GKJ3K1YBGE" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">GKJ3K1YBGE</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 17 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_17.png' %}" class="img-fluid mb-2" alt="QR: 46HJV9KH1F" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">46HJV9KH1F</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 18 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_18.png' %}" class="img-fluid mb-2" alt="QR: S6K3AV3IVR" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">S6K3AV3IVR</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code 19 -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <img src="{% static 'qr_codes/image_19.png' %}" class="img-fluid mb-2" alt="QR: IKKSZYJTSH" style="max-width: 200px;">
+                                    <h5 class="card-title text-primary">IKKSZYJTSH</h5>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success mt-4">
+                        <i class="fas fa-check-circle"></i>
+                        <strong>Total Available QR Codes:</strong> 20
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-user-plus"></i> Go to Registration
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
